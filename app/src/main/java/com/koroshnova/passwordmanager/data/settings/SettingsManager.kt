@@ -74,73 +74,73 @@ class SettingsManager(context: Context) {
 
     var animationsEnabled: Boolean
         get() = prefs.getBoolean("animations", true)
-        set(value) { prefs.edit().putBoolean("animations", value).apply(); notifyChanged() }
+        set(value) { prefs.edit().putBoolean("animations", value).apply() }
 
     // ---------- رفتار ----------
 
     var startupPage: Int
         get() = prefs.getInt("startup_page", STARTUP_ALL)
-        set(value) { prefs.edit().putInt("startup_page", value).apply(); notifyChanged() }
+        set(value) { prefs.edit().putInt("startup_page", value).apply() }
 
     var defaultCategoryId: Long
         get() = prefs.getLong("default_category", -1L)
-        set(value) { prefs.edit().putLong("default_category", value).apply(); notifyChanged() }
+        set(value) { prefs.edit().putLong("default_category", value).apply() }
 
     var defaultSort: SortOption
         get() = SortOption.entries.getOrElse(prefs.getInt("default_sort", 0)) { SortOption.TITLE_ASC }
-        set(value) { prefs.edit().putInt("default_sort", value.ordinal).apply(); notifyChanged() }
+        set(value) { prefs.edit().putInt("default_sort", value.ordinal).apply() }
 
     var defaultSearchFilter: SearchFilter
         get() = SearchFilter.entries.getOrElse(prefs.getInt("search_filter", 0)) { SearchFilter.ALL }
-        set(value) { prefs.edit().putInt("search_filter", value.ordinal).apply(); notifyChanged() }
+        set(value) { prefs.edit().putInt("search_filter", value.ordinal).apply() }
 
     var confirmDelete: Boolean
         get() = prefs.getBoolean("confirm_delete", true)
-        set(value) { prefs.edit().putBoolean("confirm_delete", value).apply(); notifyChanged() }
+        set(value) { prefs.edit().putBoolean("confirm_delete", value).apply() }
 
     // ---------- امنیت ----------
 
     /** زمان قفل خودکار به ثانیه؛ 0 یعنی بلافاصله، -1 یعنی غیرفعال */
     var autoLockTimeoutSeconds: Int
         get() = prefs.getInt("auto_lock_timeout", 60)
-        set(value) { prefs.edit().putInt("auto_lock_timeout", value).apply(); notifyChanged() }
+        set(value) { prefs.edit().putInt("auto_lock_timeout", value).apply() }
 
     /** زمان پاک‌سازی کلیپ‌بورد به ثانیه */
     var clipboardTimeoutSeconds: Int
         get() = prefs.getInt("clipboard_timeout", 30)
-        set(value) { prefs.edit().putInt("clipboard_timeout", value).apply(); notifyChanged() }
+        set(value) { prefs.edit().putInt("clipboard_timeout", value).apply() }
 
     // ---------- پشتیبان ----------
 
     var backupFileName: String
         get() = prefs.getString("backup_file_name", "ramzban-backup") ?: "ramzban-backup"
-        set(value) { prefs.edit().putString("backup_file_name", value).apply(); notifyChanged() }
+        set(value) { prefs.edit().putString("backup_file_name", value).apply() }
 
     // ---------- تولیدکننده رمز ----------
 
     var genLength: Int
         get() = prefs.getInt("gen_length", 16)
-        set(value) { prefs.edit().putInt("gen_length", value).apply(); notifyChanged() }
+        set(value) { prefs.edit().putInt("gen_length", value).apply() }
 
     var genLowercase: Boolean
         get() = prefs.getBoolean("gen_lower", true)
-        set(value) { prefs.edit().putBoolean("gen_lower", value).apply(); notifyChanged() }
+        set(value) { prefs.edit().putBoolean("gen_lower", value).apply() }
 
     var genUppercase: Boolean
         get() = prefs.getBoolean("gen_upper", true)
-        set(value) { prefs.edit().putBoolean("gen_upper", value).apply(); notifyChanged() }
+        set(value) { prefs.edit().putBoolean("gen_upper", value).apply() }
 
     var genDigits: Boolean
         get() = prefs.getBoolean("gen_digits", true)
-        set(value) { prefs.edit().putBoolean("gen_digits", value).apply(); notifyChanged() }
+        set(value) { prefs.edit().putBoolean("gen_digits", value).apply() }
 
     var genSymbols: Boolean
         get() = prefs.getBoolean("gen_symbols", true)
-        set(value) { prefs.edit().putBoolean("gen_symbols", value).apply(); notifyChanged() }
+        set(value) { prefs.edit().putBoolean("gen_symbols", value).apply() }
 
     var genExcludeAmbiguous: Boolean
         get() = prefs.getBoolean("gen_no_ambiguous", false)
-        set(value) { prefs.edit().putBoolean("gen_no_ambiguous", value).apply(); notifyChanged() }
+        set(value) { prefs.edit().putBoolean("gen_no_ambiguous", value).apply() }
 
     // ---------- بازنشانی ----------
 
