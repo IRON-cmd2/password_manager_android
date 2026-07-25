@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">رمزبان</string>
+
+    <!-- عمومی -->
+    <string name="action_save">ذخیره</string>
+    <string name="action_cancel">انصراف</string>
+    <string name="action_delete">حذف</string>
+    <string name="action_reset">بازنشانی</string>
+    <string name="action_restore">بازیابی</string>
+    <string name="action_continue">ادامه</string>
+    <string name="action_add_category">افزودن دسته‌بندی</string>
+    <string name="action_back">بازگشت</string>
+    <string name="action_edit">ویرایش</string>
+    <string name="action_copy">کپی</string>
+    <string name="action_generate">تولید رمز</string>
+    <string name="category_none">بدون دسته‌بندی</string>
+
+    <!-- ناوبری -->
+    <string name="nav_vault">گاوصندوق</string>
+    <string name="nav_generator">تولید رمز</string>
+    <string name="nav_settings">تنظیمات</string>
+
+    <!-- قفل و راه‌اندازی -->
+    <string name="lock_title">رمزبان</string>
+    <string name="lock_subtitle">برای ورود، رمز اصلی خود را وارد کنید</string>
+    <string name="hint_master_password">رمز اصلی</string>
+    <string name="action_unlock">باز کردن قفل</string>
+    <string name="onboarding_title">به رمزبان خوش آمدید</string>
+    <string name="onboarding_subtitle">یک رمز اصلی قوی انتخاب کنید. همه‌ی داده‌های شما با این رمز و رمزنگاری AES-256 محافظت می‌شوند. این رمز قابل بازیابی نیست؛ آن را فراموش نکنید!</string>
+    <string name="hint_confirm_password">تکرار رمز اصلی</string>
+    <string name="action_create_vault">ساخت گاوصندوق</string>
+
+    <string name="error_enter_master_password">رمز اصلی را وارد کنید</string>
+    <string name="error_wrong_master_password">رمز اصلی نادرست است</string>
+    <string name="error_master_min_length">رمز باید دست‌کم ۸ نویسه باشد</string>
+    <string name="error_master_too_weak">رمز انتخابی بسیار ضعیف است؛ ترکیب حروف، اعداد و نمادها را امتحان کنید</string>
+    <string name="error_passwords_mismatch">رمزها یکسان نیستند</string>
+    <string name="error_vault_locked">گاوصندوق قفل است؛ ابتدا قفل را باز کنید</string>
+
+    <!-- قدرت رمز -->
+    <string name="strength_very_weak">بسیار ضعیف</string>
+    <string name="strength_weak">ضعیف</string>
+    <string name="strength_medium">متوسط</string>
+    <string name="strength_strong">قوی</string>
+    <string name="strength_very_strong">بسیار قوی</string>
+
+    <!-- گاوصندوق -->
+    <string name="hint_search">جستجو…</string>
+    <string name="chip_all">همه</string>
+    <string name="chip_favorites">علاقه‌مندی‌ها</string>
+    <string name="empty_vault_title">گاوصندوق خالی است</string>
+    <string name="empty_vault_subtitle">با دکمه‌ی + اولین رمز خود را اضافه کنید</string>
+    <string name="cd_sort">مرتب‌سازی</string>
+    <string name="cd_filter">فیلتر جستجو</string>
+    <string name="cd_favorite">علاقه‌مندی</string>
+    <string name="cd_copy_password">کپی رمز</string>
+    <string name="cd_add_password">افزودن رمز جدید</string>
+    <string name="msg_password_copied">رمز کپی شد و پس از %1$d ثانیه پاک می‌شود</string>
+    <string name="msg_copied_with_timeout">کپی شد؛ پس از %1$d ثانیه از کلیپ‌بورد پاک می‌شود</string>
+
+    <!-- مرتب‌سازی و فیلتر -->
+    <string name="sort_title_asc">عنوان (الف تا ی)</string>
+    <string name="sort_title_desc">عنوان (ی تا الف)</string>
+    <string name="sort_newest">جدیدترین</string>
+    <string name="sort_oldest">قدیمی‌ترین</string>
+    <string name="sort_recently_updated">آخرین ویرایش</string>
+    <string name="filter_all_fields">همه‌ی فیلدها</string>
+    <string name="filter_title">فقط عنوان</string>
+    <string name="filter_username">نام کاربری</string>
+    <string name="filter_email">ایمیل</string>
+    <string name="filter_notes">یادداشت‌ها</string>
+
+    <!-- افزودن/ویرایش -->
+    <string name="title_add_password">افزودن رمز جدید</string>
+    <string name="title_edit_password">ویرایش رمز</string>
+    <string name="hint_title">عنوان *</string>
+    <string name="hint_username">نام کاربری</string>
+    <string name="hint_email">ایمیل</string>
+    <string name="hint_password">رمز عبور *</string>
+    <string name="hint_notes">یادداشت‌ها</string>
+    <string name="hint_category">دسته‌بندی</string>
+    <string name="hint_category_name">نام دسته‌بندی</string>
+    <string name="label_favorite">افزودن به علاقه‌مندی‌ها</string>
+    <string name="error_title_required">عنوان الزامی است</string>
+    <string name="error_title_too_long">عنوان بیش از حد طولانی است</string>
+    <string name="error_password_required">رمز عبور الزامی است</string>
+
+    <!-- جزئیات -->
+    <string name="label_username">نام کاربری</string>
+    <string name="label_email">ایمیل</string>
+    <string name="label_password">رمز عبور</string>
+    <string name="label_notes">یادداشت‌ها</string>
+    <string name="detail_meta">ایجاد: %1$s | آخرین ویرایش: %2$s</string>
+    <string name="cd_toggle_password">نمایش/پنهان کردن رمز</string>
+    <string name="dialog_delete_title">حذف رمز</string>
+    <string name="dialog_delete_message">آیا از حذف «%1$s» مطمئن هستید؟ این عمل قابل بازگشت نیست.</string>
+
+    <!-- تولیدکننده -->
+    <string name="gen_title">تولیدکننده‌ی رمز امن</string>
+    <string name="gen_length">طول رمز: %1$d</string>
+    <string name="gen_lowercase">حروف کوچک (a-z)</string>
+    <string name="gen_uppercase">حروف بزرگ (A-Z)</string>
+    <string name="gen_digits">اعداد (0-9)</string>
+    <string name="gen_symbols">نمادها (@#$…)</string>
+    <string name="gen_exclude_ambiguous">حذف نویسه‌های مبهم (l1IO0)</string>
+    <string name="error_select_charset">حداقل یک نوع نویسه را انتخاب کنید</string>
+
+    <!-- تنظیمات -->
+    <string name="settings_title">تنظیمات</string>
+    <string name="section_appearance">ظاهر</string>
+    <string name="section_behavior">رفتار</string>
+    <string name="section_security">امنیت</string>
+    <string name="section_backup">پشتیبان‌گیری</string>
+    <string name="section_about">درباره</string>
+
+    <string name="pref_theme">پوسته</string>
+    <string name="theme_system">مطابق سیستم</string>
+    <string name="theme_light">روشن</string>
+    <string name="theme_dark">تیره</string>
+
+    <string name="pref_accent">رنگ اصلی</string>
+    <string name="color_purple">بنفش</string>
+    <string name="color_blue">آبی</string>
+    <string name="color_green">سبز</string>
+    <string name="color_red">قرمز</string>
+    <string name="color_rose">صورتی تیره</string>
+    <string name="color_orange">نارنجی</string>
+
+    <string name="pref_font_size">اندازه‌ی قلم</string>
+    <string name="font_small">کوچک</string>
+    <string name="font_normal">معمولی</string>
+    <string name="font_large">بزرگ</string>
+
+    <string name="pref_view_mode">حالت نمایش</string>
+    <string name="view_list">فهرستی</string>
+    <string name="view_grid">شبکه‌ای</string>
+    <string name="pref_animations">پویانمایی‌های رابط کاربری</string>
+
+    <string name="pref_startup">صفحه‌ی شروع</string>
+    <string name="startup_all">همه‌ی رمزها</string>
+    <string name="startup_favorites">علاقه‌مندی‌ها</string>
+    <string name="startup_generator">تولید رمز</string>
+
+    <string name="pref_default_sort">مرتب‌سازی پیش‌فرض</string>
+    <string name="pref_default_filter">فیلتر جستجوی پیش‌فرض</string>
+    <string name="pref_default_category">دسته‌بندی پیش‌فرض</string>
+    <string name="pref_confirm_delete">تأیید پیش از حذف</string>
+
+    <string name="pref_auto_lock">قفل خودکار</string>
+    <string name="lock_immediately">بلافاصله</string>
+    <string name="lock_30s">پس از ۳۰ ثانیه</string>
+    <string name="lock_1m">پس از ۱ دقیقه</string>
+    <string name="lock_5m">پس از ۵ دقیقه</string>
+    <string name="lock_10m">پس از ۱۰ دقیقه</string>
+    <string name="lock_never">هرگز</string>
+
+    <string name="pref_clipboard_timeout">پاک‌سازی کلیپ‌بورد</string>
+    <string name="clip_seconds">پس از %1$d ثانیه</string>
+
+    <string name="pref_change_master">تغییر رمز اصلی</string>
+    <string name="pref_lock_now">قفل کردن اکنون</string>
+    <string name="msg_master_changed">رمز اصلی با موفقیت تغییر کرد</string>
+    <string name="hint_current_password">رمز اصلی فعلی</string>
+    <string name="hint_new_password">رمز اصلی جدید</string>
+    <string name="hint_confirm_new_password">تکرار رمز جدید</string>
+
+    <string name="pref_backup">تهیه‌ی پشتیبان رمز شده</string>
+    <string name="pref_backup_desc">خروجی رمز شده با AES-256 در محل دلخواه شما</string>
+    <string name="pref_restore">بازیابی از پشتیبان</string>
+    <string name="pref_restore_desc">بازگردانی داده‌ها از فایل پشتیبان رمز شده</string>
+    <string name="pref_backup_name">نام فایل پشتیبان</string>
+    <string name="pref_reset_settings">بازنشانی تنظیمات</string>
+    <string name="dialog_reset_settings_message">همه‌ی تنظیمات به حالت پیش‌فرض برمی‌گردند. داده‌های شما (رمزها) حذف نمی‌شوند.</string>
+
+    <string name="dialog_backup_password_title">رمز فایل پشتیبان</string>
+    <string name="dialog_restore_password_title">رمز فایل پشتیبان</string>
+    <string name="dialog_backup_password_message">فایل پشتیبان با این رمز رمزنگاری می‌شود. برای بازیابی به همین رمز نیاز خواهید داشت.</string>
+    <string name="dialog_restore_title">بازیابی پشتیبان</string>
+    <string name="dialog_restore_message">با بازیابی، همه‌ی داده‌های فعلی جایگزین می‌شوند. آیا مطمئن هستید؟</string>
+    <string name="msg_backup_success">پشتیبان با موفقیت ذخیره شد (%1$d رمز)</string>
+    <string name="msg_restore_success">بازیابی با موفقیت انجام شد (%1$d رمز)</string>
+    <string name="error_backup_io">خطا در نوشتن فایل؛ فضای ذخیره‌سازی را بررسی کنید</string>
+    <string name="error_backup_failed">تهیه‌ی پشتیبان ناموفق بود</string>
+    <string name="error_restore_io">خطا در خواندن فایل پشتیبان</string>
+    <string name="error_restore_failed">بازیابی ناموفق بود</string>
+
+    <string name="about_version">نسخه %1$s</string>
+    <string name="about_credits">ساخته شده توسط کوروش و نوا\nCreated by Korosh and Nova</string>
+    <string name="about_offline">کاملاً آفلاین • بدون اینترنت • بدون تبلیغات • بدون ردیابی</string>
+</resources>
