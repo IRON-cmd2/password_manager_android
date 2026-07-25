@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingVertical="16dp">
+
+        <TextView
+            style="@style/SettingsHeader"
+            android:text="@string/settings_title"
+            android:textAppearance="?attr/textAppearanceHeadlineSmall" />
+
+        <!-- ظاهر -->
+        <TextView style="@style/SettingsSection" android:text="@string/section_appearance" />
+
+        <LinearLayout android:id="@+id/rowTheme" style="@style/SettingsRow">
+            <TextView style="@style/SettingsRowTitle" android:text="@string/pref_theme" />
+            <TextView android:id="@+id/tvThemeValue" style="@style/SettingsRowValue" />
+        </LinearLayout>
+
+        <LinearLayout android:id="@+id/rowAccent" style="@style/SettingsRow">
+            <TextView style="@style/SettingsRowTitle" android:text="@string/pref_accent" />
+            <TextView android:id="@+id/tvAccentValue" style="@style/SettingsRowValue" />
+        </LinearLayout>
+
+        <LinearLayout android:id="@+id/rowFont" style="@style/SettingsRow">
+            <TextView style="@style/SettingsRowTitle" android:text="@string/pref_font_size" />
+            <TextView android:id="@+id/tvFontValue" style="@style/SettingsRowValue" />
+        </LinearLayout>
+
+        <LinearLayout android:id="@+id/rowView" style="@style/SettingsRow">
+            <TextView style="@style/SettingsRowTitle" android:text="@string/pref_view_mode" />
+            <TextView android:id="@+id/tvViewValue" style="@style/SettingsRowValue" />
+        </LinearLayout>
+
+        <com.google.android.material.materialswitch.MaterialSwitch
+            android:id="@+id/switchAnimations"
+            style="@style/SettingsSwitch"
+            android:text="@string/pref_animations" />
+
+        <!-- رفتار -->
+        <TextView style="@style/SettingsSection" android:text="@string/section_behavior" />
+
+        <LinearLayout android:id="@+id/rowStartup" style="@style/SettingsRow">
+            <TextView style="@style/SettingsRowTitle" android:text="@string/pref_startup" />
+            <TextView android:id="@+id/tvStartupValue" style="@style/SettingsRowValue" />
+        </LinearLayout>
+
+        <LinearLayout android:id="@+id/rowSort" style="@style/SettingsRow">
+            <TextView style="@style/SettingsRowTitle" android:text="@string/pref_default_sort" />
+            <TextView android:id="@+id/tvSortValue" style="@style/SettingsRowValue" />
+        </LinearLayout>
+
+        <LinearLayout android:id="@+id/rowFilter" style="@style/SettingsRow">
+            <TextView style="@style/SettingsRowTitle" android:text="@string/pref_default_filter" />
+            <TextView android:id="@+id/tvFilterValue" style="@style/SettingsRowValue" />
+        </LinearLayout>
+
+        <LinearLayout android:id="@+id/rowDefaultCategory" style="@style/SettingsRow">
+            <TextView style="@style/SettingsRowTitle" android:text="@string/pref_default_category" />
+        </LinearLayout>
+
+        <com.google.android.material.materialswitch.MaterialSwitch
+            android:id="@+id/switchConfirmDelete"
+            style="@style/SettingsSwitch"
+            android:text="@string/pref_confirm_delete" />
+
+        <!-- امنیت -->
+        <TextView style="@style/SettingsSection" android:text="@string/section_security" />
+
+        <LinearLayout android:id="@+id/rowAutoLock" style="@style/SettingsRow">
+            <TextView style="@style/SettingsRowTitle" android:text="@string/pref_auto_lock" />
+            <TextView android:id="@+id/tvAutoLockValue" style="@style/SettingsRowValue" />
+        </LinearLayout>
+
+        <LinearLayout android:id="@+id/rowClipboard" style="@style/SettingsRow">
+            <TextView style="@style/SettingsRowTitle" android:text="@string/pref_clipboard_timeout" />
+            <TextView android:id="@+id/tvClipboardValue" style="@style/SettingsRowValue" />
+        </LinearLayout>
+
+        <LinearLayout android:id="@+id/rowChangeMaster" style="@style/SettingsRow">
+            <TextView style="@style/SettingsRowTitle" android:text="@string/pref_change_master" />
+        </LinearLayout>
+
+        <LinearLayout android:id="@+id/rowLockNow" style="@style/SettingsRow">
+            <TextView style="@style/SettingsRowTitle" android:text="@string/pref_lock_now" />
+        </LinearLayout>
+
+        <!-- پشتیبان‌گیری -->
+        <TextView style="@style/SettingsSection" android:text="@string/section_backup" />
+
+        <LinearLayout android:id="@+id/rowBackup" style="@style/SettingsRowVertical">
+            <TextView style="@style/SettingsRowTitleFull" android:text="@string/pref_backup" />
+            <TextView style="@style/SettingsRowSubtitle" android:text="@string/pref_backup_desc" />
+        </LinearLayout>
+
+        <LinearLayout android:id="@+id/rowRestore" style="@style/SettingsRowVertical">
+            <TextView style="@style/SettingsRowTitleFull" android:text="@string/pref_restore" />
+            <TextView style="@style/SettingsRowSubtitle" android:text="@string/pref_restore_desc" />
+        </LinearLayout>
+
+        <LinearLayout android:id="@+id/rowBackupName" style="@style/SettingsRow">
+            <TextView style="@style/SettingsRowTitle" android:text="@string/pref_backup_name" />
+            <TextView android:id="@+id/tvBackupNameValue" style="@style/SettingsRowValue" />
+        </LinearLayout>
+
+        <LinearLayout android:id="@+id/rowResetSettings" style="@style/SettingsRow">
+            <TextView
+                style="@style/SettingsRowTitle"
+                android:text="@string/pref_reset_settings"
+                android:textColor="?attr/colorError" />
+        </LinearLayout>
+
+        <!-- درباره -->
+        <TextView style="@style/SettingsSection" android:text="@string/section_about" />
+
+        <LinearLayout style="@style/SettingsRowVertical" android:clickable="false">
+            <TextView
+                android:id="@+id/tvVersion"
+                style="@style/SettingsRowTitleFull" />
+            <TextView
+                style="@style/SettingsRowSubtitle"
+                android:text="@string/about_offline" />
+            <TextView
+                style="@style/SettingsRowSubtitle"
+                android:layout_marginTop="8dp"
+                android:text="@string/about_credits"
+                android:textColor="?attr/colorPrimary" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

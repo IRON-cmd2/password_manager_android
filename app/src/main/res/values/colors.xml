@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="strength_very_weak">#D32F2F</color>
+    <color name="strength_weak">#F57C00</color>
+    <color name="strength_medium">#FBC02D</color>
+    <color name="strength_strong">#689F38</color>
+    <color name="strength_very_strong">#2E7D32</color>
+
+    <color name="ic_launcher_background">#1C1B29</color>
+
+    <color name="accent_purple">#6750A4</color>
+    <color name="accent_blue">#0B57D0</color>
+    <color name="accent_green">#146C2E</color>
+    <color name="accent_red">#B3261E</color>
+    <color name="accent_rose">#7D5260</color>
+    <color name="accent_orange">#E8710A</color>
+</resources>

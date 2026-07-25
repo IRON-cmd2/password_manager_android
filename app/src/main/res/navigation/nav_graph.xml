@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/lockFragment">
+
+    <action
+        android:id="@+id/action_global_lock"
+        app:destination="@id/lockFragment"
+        app:popUpTo="@id/nav_graph"
+        app:popUpToInclusive="true" />
+
+    <fragment
+        android:id="@+id/lockFragment"
+        android:name="com.koroshnova.passwordmanager.ui.lock.LockFragment"
+        android:label="@string/lock_title">
+        <action
+            android:id="@+id/action_lock_to_vault"
+            app:destination="@id/vaultFragment"
+            app:popUpTo="@id/lockFragment"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_lock_to_generator"
+            app:destination="@id/generatorFragment"
+            app:popUpTo="@id/lockFragment"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_lock_to_onboarding"
+            app:destination="@id/onboardingFragment"
+            app:popUpTo="@id/lockFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/onboardingFragment"
+        android:name="com.koroshnova.passwordmanager.ui.lock.OnboardingFragment"
+        android:label="@string/onboarding_title">
+        <action
+            android:id="@+id/action_onboarding_to_vault"
+            app:destination="@id/vaultFragment"
+            app:popUpTo="@id/onboardingFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/vaultFragment"
+        android:name="com.koroshnova.passwordmanager.ui.vault.VaultFragment"
+        android:label="@string/nav_vault">
+        <action
+            android:id="@+id/action_vault_to_detail"
+            app:destination="@id/detailFragment" />
+        <action
+            android:id="@+id/action_vault_to_edit"
+            app:destination="@id/editFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/detailFragment"
+        android:name="com.koroshnova.passwordmanager.ui.detail.DetailFragment"
+        android:label="@string/nav_vault">
+        <argument
+            android:name="passwordId"
+            app:argType="long" />
+        <action
+            android:id="@+id/action_detail_to_edit"
+            app:destination="@id/editFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/editFragment"
+        android:name="com.koroshnova.passwordmanager.ui.edit.EditFragment"
+        android:label="@string/title_add_password">
+        <argument
+            android:name="passwordId"
+            app:argType="long"
+            android:defaultValue="-1L" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/generatorFragment"
+        android:name="com.koroshnova.passwordmanager.ui.generator.GeneratorFragment"
+        android:label="@string/nav_generator" />
+
+    <fragment
+        android:id="@+id/settingsFragment"
+        android:name="com.koroshnova.passwordmanager.ui.settings.SettingsFragment"
+        android:label="@string/nav_settings" />
+</navigation>

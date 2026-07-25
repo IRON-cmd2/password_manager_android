@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Ramzban" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="android:windowLightStatusBar">?attr/isLightTheme</item>
+    </style>
+
+    <!-- پوشش‌های رنگ اصلی (Accent) -->
+    <style name="ThemeOverlay.Ramzban.Purple" parent="">
+        <item name="colorPrimary">@color/accent_purple</item>
+    </style>
+    <style name="ThemeOverlay.Ramzban.Blue" parent="">
+        <item name="colorPrimary">@color/accent_blue</item>
+    </style>
+    <style name="ThemeOverlay.Ramzban.Green" parent="">
+        <item name="colorPrimary">@color/accent_green</item>
+    </style>
+    <style name="ThemeOverlay.Ramzban.Red" parent="">
+        <item name="colorPrimary">@color/accent_red</item>
+    </style>
+    <style name="ThemeOverlay.Ramzban.Rose" parent="">
+        <item name="colorPrimary">@color/accent_rose</item>
+    </style>
+    <style name="ThemeOverlay.Ramzban.Orange" parent="">
+        <item name="colorPrimary">@color/accent_orange</item>
+    </style>
+</resources>
