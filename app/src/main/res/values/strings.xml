@@ -14,6 +14,7 @@
     <string name="action_edit">ویرایش</string>
     <string name="action_copy">کپی</string>
     <string name="action_generate">تولید رمز</string>
+    <string name="action_full_details">جزئیات کامل</string>
     <string name="category_none">بدون دسته‌بندی</string>
 
     <!-- ناوبری -->
@@ -103,7 +104,7 @@
     <string name="gen_uppercase">حروف بزرگ (A-Z)</string>
     <string name="gen_digits">اعداد (0-9)</string>
     <string name="gen_symbols">نمادها (@#$…)</string>
-    <string name="gen_exclude_ambiguous">حذف نویسه‌های مبهم (l1IO0)</string>
+    <string name="gen_exclude_ambiguous">نویسه‌های مبهم (l1IO0)</string>
     <string name="error_select_charset">حداقل یک نوع نویسه را انتخاب کنید</string>
 
     <!-- تنظیمات -->
@@ -184,6 +185,9 @@
     <string name="error_backup_failed">تهیه‌ی پشتیبان ناموفق بود</string>
     <string name="error_restore_io">خطا در خواندن فایل پشتیبان</string>
     <string name="error_restore_failed">بازیابی ناموفق بود</string>
+    <string name="hint_backup_numeric_password">رمز عددی (۴ تا ۸ رقم)</string>
+    <string name="dialog_backup_password_message_numeric">فایل پشتیبان با این رمز عددی (۴ تا ۸ رقم) رمزنگاری می‌شود. برای بازیابی به همین رمز نیاز خواهید داشت.</string>
+    <string name="error_backup_password_length">رمز پشتیبان باید ۴ تا ۸ رقم باشد</string>
 
     <string name="about_version">نسخه %1$s</string>
     <string name="about_credits">ساخته شده توسط کوروش و نوا\nCreated by Korosh and Nova</string>

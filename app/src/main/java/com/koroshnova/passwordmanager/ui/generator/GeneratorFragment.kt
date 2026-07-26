@@ -41,7 +41,8 @@ class GeneratorFragment : Fragment() {
         binding.switchUppercase.isChecked = settings.genUppercase
         binding.switchDigits.isChecked = settings.genDigits
         binding.switchSymbols.isChecked = settings.genSymbols
-        binding.switchAmbiguous.isChecked = settings.genExcludeAmbiguous
+        // تیک روشن = مبهم‌ها مجاز (exclude = false)؛ تیک خاموش = حذف شوند (exclude = true)
+        binding.switchAmbiguous.isChecked = !settings.genExcludeAmbiguous
 
         binding.sliderLength.addOnChangeListener { _, value, _ ->
             settings.genLength = value.toInt()
@@ -52,7 +53,7 @@ class GeneratorFragment : Fragment() {
         binding.switchDigits.setOnCheckedChangeListener { _, c -> settings.genDigits = c }
         binding.switchSymbols.setOnCheckedChangeListener { _, c -> settings.genSymbols = c }
         binding.switchAmbiguous.setOnCheckedChangeListener { _, c ->
-            settings.genExcludeAmbiguous = c
+            settings.genExcludeAmbiguous = !c
         }
 
         binding.btnGenerate.setOnClickListener { generate() }
@@ -62,7 +63,6 @@ class GeneratorFragment : Fragment() {
     }
 
     private fun generate() {
-        val settings = app.settings
         try {
             val password = PasswordGenerator.generate(
                 PasswordGenerator.Options(
@@ -71,7 +71,7 @@ class GeneratorFragment : Fragment() {
                     useUppercase = binding.switchUppercase.isChecked,
                     useDigits = binding.switchDigits.isChecked,
                     useSymbols = binding.switchSymbols.isChecked,
-                    excludeAmbiguous = binding.switchAmbiguous.isChecked
+                    excludeAmbiguous = !binding.switchAmbiguous.isChecked
                 )
             )
             binding.tvGenerated.text = password

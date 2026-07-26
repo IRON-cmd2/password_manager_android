@@ -3,6 +3,8 @@ package com.koroshnova.passwordmanager.ui
 import android.content.Context
 import android.content.res.Configuration
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.view.WindowManager
 import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.AppCompatActivity
@@ -25,6 +27,9 @@ class MainActivity : AppCompatActivity() {
 
     private val app: PasswordManagerApp
         get() = application as PasswordManagerApp
+
+    private val inactivityHandler = Handler(Looper.getMainLooper())
+    private var inactivityRunnable: Runnable? = null
 
     override fun attachBaseContext(newBase: Context) {
         // اعمال اندازه‌ی قلم سفارشی
@@ -76,19 +81,38 @@ class MainActivity : AppCompatActivity() {
                 }
             }
         })
+
+        resetInactivityTimer()
     }
 
-    private fun accentOverlayFor(colorHex: String): Int = when (colorHex) {
-        "#0B57D0" -> R.style.ThemeOverlay_Ramzban_Blue
-        "#146C2E" -> R.style.ThemeOverlay_Ramzban_Green
-        "#B3261E" -> R.style.ThemeOverlay_Ramzban_Red
-        "#7D5260" -> R.style.ThemeOverlay_Ramzban_Rose
-        "#E8710A" -> R.style.ThemeOverlay_Ramzban_Orange
-        else -> R.style.ThemeOverlay_Ramzban_Purple
+    /** هرگونه تعامل کاربر (لمس/کلید) تایمر عدم فعالیت را ریست می‌کند. */
+    override fun onUserInteraction() {
+        super.onUserInteraction()
+        resetInactivityTimer()
+    }
+
+    private fun resetInactivityTimer() {
+        inactivityRunnable?.let { inactivityHandler.removeCallbacks(it) }
+        val timeout = app.settings.autoLockTimeoutSeconds
+        if (timeout <= 0 || !SessionKeyHolder.isUnlocked) return
+        val runnable = Runnable {
+            if (SessionKeyHolder.isUnlocked) {
+                SessionKeyHolder.lock()
+                app.vaultManager.lock()
+                if (::navController.isInitialized) {
+                    runCatching { navController.navigate(R.id.action_global_lock) }
+                }
+            }
+        }
+        inactivityRunnable = runnable
+        inactivityHandler.postDelayed(runnable, timeout * 1000L)
     }
 
     override fun onResume() {
         super.onResume()
+        // تلاش برای پاک‌سازی معوق کلیپ‌بورد هنگام بازگشت به پیش‌زمینه
+        app.secureClipboard.onAppForeground()
+        resetInactivityTimer()
         // اگر گاوصندوق قفل شده و کاربر در صفحه‌ی قفل نیست، به صفحه‌ی قفل هدایت شود
         if (!SessionKeyHolder.isUnlocked) {
             val current = navController.currentDestination?.id
@@ -96,5 +120,19 @@ class MainActivity : AppCompatActivity() {
                 navController.navigate(R.id.action_global_lock)
             }
         }
+    }
+
+    override fun onPause() {
+        super.onPause()
+        inactivityRunnable?.let { inactivityHandler.removeCallbacks(it) }
+    }
+
+    private fun accentOverlayFor(colorHex: String): Int = when (colorHex) {
+        "#0B57D0", "#6092E0" -> R.style.ThemeOverlay_Ramzban_Blue
+        "#146C2E", "#669F77" -> R.style.ThemeOverlay_Ramzban_Green
+        "#B3261E", "#CE726D" -> R.style.ThemeOverlay_Ramzban_Red
+        "#7D5260", "#AA8F98" -> R.style.ThemeOverlay_Ramzban_Rose
+        "#E8710A", "#F0A360" -> R.style.ThemeOverlay_Ramzban_Orange
+        else -> R.style.ThemeOverlay_Ramzban_Purple
     }
 }

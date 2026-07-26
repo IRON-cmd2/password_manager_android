@@ -4,23 +4,53 @@
         <item name="android:windowLightStatusBar">?attr/isLightTheme</item>
     </style>
 
-    <!-- پوشش‌های رنگ اصلی (Accent) -->
+    <!-- پوشش‌های رنگ اصلی (Accent) — تم روشن -->
     <style name="ThemeOverlay.Ramzban.Purple" parent="">
         <item name="colorPrimary">@color/accent_purple</item>
+        <item name="colorOnPrimary">@color/purple_onPrimary</item>
+        <item name="colorPrimaryContainer">@color/purple_primaryContainer</item>
+        <item name="colorOnPrimaryContainer">@color/purple_onPrimaryContainer</item>
+        <item name="colorSecondaryContainer">@color/purple_secondaryContainer</item>
+        <item name="colorOnSecondaryContainer">@color/purple_onSecondaryContainer</item>
     </style>
     <style name="ThemeOverlay.Ramzban.Blue" parent="">
         <item name="colorPrimary">@color/accent_blue</item>
+        <item name="colorOnPrimary">@color/blue_onPrimary</item>
+        <item name="colorPrimaryContainer">@color/blue_primaryContainer</item>
+        <item name="colorOnPrimaryContainer">@color/blue_onPrimaryContainer</item>
+        <item name="colorSecondaryContainer">@color/blue_secondaryContainer</item>
+        <item name="colorOnSecondaryContainer">@color/blue_onSecondaryContainer</item>
     </style>
     <style name="ThemeOverlay.Ramzban.Green" parent="">
         <item name="colorPrimary">@color/accent_green</item>
+        <item name="colorOnPrimary">@color/green_onPrimary</item>
+        <item name="colorPrimaryContainer">@color/green_primaryContainer</item>
+        <item name="colorOnPrimaryContainer">@color/green_onPrimaryContainer</item>
+        <item name="colorSecondaryContainer">@color/green_secondaryContainer</item>
+        <item name="colorOnSecondaryContainer">@color/green_onSecondaryContainer</item>
     </style>
     <style name="ThemeOverlay.Ramzban.Red" parent="">
         <item name="colorPrimary">@color/accent_red</item>
+        <item name="colorOnPrimary">@color/red_onPrimary</item>
+        <item name="colorPrimaryContainer">@color/red_primaryContainer</item>
+        <item name="colorOnPrimaryContainer">@color/red_onPrimaryContainer</item>
+        <item name="colorSecondaryContainer">@color/red_secondaryContainer</item>
+        <item name="colorOnSecondaryContainer">@color/red_onSecondaryContainer</item>
     </style>
     <style name="ThemeOverlay.Ramzban.Rose" parent="">
         <item name="colorPrimary">@color/accent_rose</item>
+        <item name="colorOnPrimary">@color/rose_onPrimary</item>
+        <item name="colorPrimaryContainer">@color/rose_primaryContainer</item>
+        <item name="colorOnPrimaryContainer">@color/rose_onPrimaryContainer</item>
+        <item name="colorSecondaryContainer">@color/rose_secondaryContainer</item>
+        <item name="colorOnSecondaryContainer">@color/rose_onSecondaryContainer</item>
     </style>
     <style name="ThemeOverlay.Ramzban.Orange" parent="">
         <item name="colorPrimary">@color/accent_orange</item>
+        <item name="colorOnPrimary">@color/orange_onPrimary</item>
+        <item name="colorPrimaryContainer">@color/orange_primaryContainer</item>
+        <item name="colorOnPrimaryContainer">@color/orange_onPrimaryContainer</item>
+        <item name="colorSecondaryContainer">@color/orange_secondaryContainer</item>
+        <item name="colorOnSecondaryContainer">@color/orange_onSecondaryContainer</item>
     </style>
 </resources>

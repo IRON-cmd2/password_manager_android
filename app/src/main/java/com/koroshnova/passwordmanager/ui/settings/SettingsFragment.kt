@@ -3,6 +3,8 @@ package com.koroshnova.passwordmanager.ui.settings
 import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
+import android.text.InputFilter
+import android.text.InputType
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -19,8 +21,6 @@ import com.koroshnova.passwordmanager.R
 import com.koroshnova.passwordmanager.core.crypto.SessionKeyHolder
 import com.koroshnova.passwordmanager.data.backup.BackupCodec
 import com.koroshnova.passwordmanager.data.settings.SettingsManager
-import com.koroshnova.passwordmanager.domain.model.SearchFilter
-import com.koroshnova.passwordmanager.domain.model.SortOption
 import com.koroshnova.passwordmanager.databinding.FragmentSettingsBinding
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -72,7 +72,6 @@ class SettingsFragment : Fragment() {
         bindAccent()
         bindFont()
         bindView()
-        bindBehavior()
         bindSecurity()
         bindBackup()
         bindAbout()
@@ -90,8 +89,13 @@ class SettingsFragment : Fragment() {
             singleChoice(getString(R.string.pref_theme), labels, settings.themeMode) { index ->
                 settings.themeMode = index
                 app.applyTheme()
+                refreshThemeLabel(labels)
             }
         }
+        refreshThemeLabel(labels)
+    }
+
+    private fun refreshThemeLabel(labels: List<String>) {
         binding.tvThemeValue.text = labels[settings.themeMode.coerceIn(0, 2)]
     }
 
@@ -104,12 +108,17 @@ class SettingsFragment : Fragment() {
             getString(R.string.color_rose),
             getString(R.string.color_orange)
         )
-        val current = SettingsManager.ACCENT_COLORS.indexOf(settings.accentColor)
-            .coerceAtLeast(0)
-        binding.tvAccentValue.text = labels[current]
+        fun refresh() {
+            val current = SettingsManager.ACCENT_COLORS.indexOf(settings.accentColor)
+                .coerceAtLeast(0)
+            binding.tvAccentValue.text = labels[current]
+        }
+        refresh()
         binding.rowAccent.setOnClickListener {
+            val current = SettingsManager.ACCENT_COLORS.indexOf(settings.accentColor).coerceAtLeast(0)
             singleChoice(getString(R.string.pref_accent), labels, current) { index ->
                 settings.accentColor = SettingsManager.ACCENT_COLORS[index]
+                refresh()
             }
         }
     }
@@ -120,94 +129,28 @@ class SettingsFragment : Fragment() {
             getString(R.string.font_normal),
             getString(R.string.font_large)
         )
-        binding.tvFontValue.text = labels[settings.fontScaleIndex.coerceIn(0, 2)]
+        fun refresh() {
+            binding.tvFontValue.text = labels[settings.fontScaleIndex.coerceIn(0, 2)]
+        }
+        refresh()
         binding.rowFont.setOnClickListener {
             singleChoice(getString(R.string.pref_font_size), labels, settings.fontScaleIndex) {
                 settings.fontScaleIndex = it
+                refresh()
             }
         }
     }
 
     private fun bindView() {
         val labels = listOf(getString(R.string.view_list), getString(R.string.view_grid))
-        binding.tvViewValue.text = labels[settings.viewMode.coerceIn(0, 1)]
+        fun refresh() {
+            binding.tvViewValue.text = labels[settings.viewMode.coerceIn(0, 1)]
+        }
+        refresh()
         binding.rowView.setOnClickListener {
             singleChoice(getString(R.string.pref_view_mode), labels, settings.viewMode) {
                 settings.viewMode = it
-            }
-        }
-
-        binding.switchAnimations.isChecked = settings.animationsEnabled
-        binding.switchAnimations.setOnCheckedChangeListener { _, checked ->
-            if (checked != settings.animationsEnabled) settings.animationsEnabled = checked
-        }
-    }
-
-    // ---------- رفتار ----------
-
-    private fun bindBehavior() {
-        val startupLabels = listOf(
-            getString(R.string.startup_all),
-            getString(R.string.startup_favorites),
-            getString(R.string.startup_generator)
-        )
-        binding.tvStartupValue.text = startupLabels[settings.startupPage.coerceIn(0, 2)]
-        binding.rowStartup.setOnClickListener {
-            singleChoice(getString(R.string.pref_startup), startupLabels, settings.startupPage) {
-                settings.startupPage = it
-            }
-        }
-
-        val sortLabels = listOf(
-            getString(R.string.sort_title_asc),
-            getString(R.string.sort_title_desc),
-            getString(R.string.sort_newest),
-            getString(R.string.sort_oldest),
-            getString(R.string.sort_recently_updated)
-        )
-        binding.tvSortValue.text = sortLabels[settings.defaultSort.ordinal]
-        binding.rowSort.setOnClickListener {
-            singleChoice(
-                getString(R.string.pref_default_sort), sortLabels, settings.defaultSort.ordinal
-            ) {
-                settings.defaultSort = SortOption.entries[it]
-            }
-        }
-
-        val filterLabels = listOf(
-            getString(R.string.filter_all_fields),
-            getString(R.string.filter_title),
-            getString(R.string.filter_username),
-            getString(R.string.filter_email),
-            getString(R.string.filter_notes)
-        )
-        binding.tvFilterValue.text = filterLabels[settings.defaultSearchFilter.ordinal]
-        binding.rowFilter.setOnClickListener {
-            singleChoice(
-                getString(R.string.pref_default_filter), filterLabels,
-                settings.defaultSearchFilter.ordinal
-            ) {
-                settings.defaultSearchFilter = SearchFilter.entries[it]
-            }
-        }
-
-        binding.rowDefaultCategory.setOnClickListener { pickDefaultCategory() }
-
-        binding.switchConfirmDelete.isChecked = settings.confirmDelete
-        binding.switchConfirmDelete.setOnCheckedChangeListener { _, checked ->
-            if (checked != settings.confirmDelete) settings.confirmDelete = checked
-        }
-    }
-
-    private fun pickDefaultCategory() {
-        viewLifecycleOwner.lifecycleScope.launch {
-            val categories = app.repository.getCategories()
-            val labels = listOf(getString(R.string.category_none)) + categories.map { it.name }
-            val currentIndex = categories.indexOfFirst { it.id == settings.defaultCategoryId }
-                .let { if (it >= 0) it + 1 else 0 }
-            singleChoice(getString(R.string.pref_default_category), labels, currentIndex) { index ->
-                settings.defaultCategoryId =
-                    if (index == 0) -1L else categories[index - 1].id
+                refresh()
             }
         }
     }
@@ -224,21 +167,31 @@ class SettingsFragment : Fragment() {
             getString(R.string.lock_10m),
             getString(R.string.lock_never)
         )
-        val currentLock = lockOptions.indexOf(settings.autoLockTimeoutSeconds).coerceAtLeast(0)
-        binding.tvAutoLockValue.text = lockLabels[currentLock]
+        fun refreshLock() {
+            val idx = lockOptions.indexOf(settings.autoLockTimeoutSeconds).coerceAtLeast(0)
+            binding.tvAutoLockValue.text = lockLabels[idx]
+        }
+        refreshLock()
         binding.rowAutoLock.setOnClickListener {
-            singleChoice(getString(R.string.pref_auto_lock), lockLabels, currentLock) {
-                settings.autoLockTimeoutSeconds = lockOptions[it]
+            val currentLock = lockOptions.indexOf(settings.autoLockTimeoutSeconds).coerceAtLeast(0)
+            singleChoice(getString(R.string.pref_auto_lock), lockLabels, currentLock) { idx ->
+                settings.autoLockTimeoutSeconds = lockOptions[idx]
+                refreshLock()
             }
         }
 
         val clipOptions = listOf(10, 30, 60, 120)
         val clipLabels = clipOptions.map { getString(R.string.clip_seconds, it) }
-        val currentClip = clipOptions.indexOf(settings.clipboardTimeoutSeconds).coerceAtLeast(0)
-        binding.tvClipboardValue.text = clipLabels[currentClip]
+        fun refreshClip() {
+            val idx = clipOptions.indexOf(settings.clipboardTimeoutSeconds).coerceAtLeast(0)
+            binding.tvClipboardValue.text = clipLabels[idx]
+        }
+        refreshClip()
         binding.rowClipboard.setOnClickListener {
-            singleChoice(getString(R.string.pref_clipboard_timeout), clipLabels, currentClip) {
-                settings.clipboardTimeoutSeconds = clipOptions[it]
+            val currentClip = clipOptions.indexOf(settings.clipboardTimeoutSeconds).coerceAtLeast(0)
+            singleChoice(getString(R.string.pref_clipboard_timeout), clipLabels, currentClip) { idx ->
+                settings.clipboardTimeoutSeconds = clipOptions[idx]
+                refreshClip()
             }
         }
 
@@ -246,6 +199,7 @@ class SettingsFragment : Fragment() {
 
         binding.rowLockNow.setOnClickListener {
             app.vaultManager.lock()
+            SessionKeyHolder.lock()
             findNavController().navigate(R.id.action_global_lock)
         }
     }
@@ -316,6 +270,13 @@ class SettingsFragment : Fragment() {
                 .setMessage(R.string.dialog_reset_settings_message)
                 .setPositiveButton(R.string.action_reset) { _, _ ->
                     settings.resetToDefaults()
+                    // بازنشانی برچسب‌ها
+                    bindTheme()
+                    bindAccent()
+                    bindFont()
+                    bindView()
+                    bindSecurity()
+                    binding.tvBackupNameValue.text = settings.backupFileName
                 }
                 .setNegativeButton(R.string.action_cancel, null)
                 .show()
@@ -365,23 +326,26 @@ class SettingsFragment : Fragment() {
             com.google.android.material.R.attr.textInputOutlinedStyle
         ).apply {
             setPadding(48, 24, 48, 0)
-            hint = getString(R.string.hint_master_password)
+            hint = getString(R.string.hint_backup_numeric_password)
             endIconMode = TextInputLayout.END_ICON_PASSWORD_TOGGLE
         }
         val input = TextInputEditText(til.context).apply {
-            inputType = android.text.InputType.TYPE_CLASS_TEXT or
-                android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD
+            inputType = InputType.TYPE_CLASS_NUMBER or InputType.TYPE_NUMBER_VARIATION_PASSWORD
+            filters = arrayOf(InputFilter.LengthFilter(8))
         }
         til.addView(input)
 
         MaterialAlertDialogBuilder(requireContext())
             .setTitle(title)
-            .setMessage(R.string.dialog_backup_password_message)
+            .setMessage(R.string.dialog_backup_password_message_numeric)
             .setView(til)
             .setPositiveButton(R.string.action_continue) { _, _ ->
                 val password = input.text?.toString().orEmpty()
-                if (password.length >= 8) onDone(password)
-                else snack(getString(R.string.error_master_min_length))
+                if (password.length in 4..8 && password.all { it.isDigit() }) {
+                    onDone(password)
+                } else {
+                    snack(getString(R.string.error_backup_password_length))
+                }
             }
             .setNegativeButton(R.string.action_cancel, null)
             .show()
@@ -429,7 +393,6 @@ class SettingsFragment : Fragment() {
             try {
                 val content = withContext(Dispatchers.IO) {
                     requireContext().contentResolver.openInputStream(uri)?.use { input ->
-                        // محدودیت اندازه‌ی فایل: 50MB برای جلوگیری از کمبود حافظه
                         val bytes = input.readBytes()
                         require(bytes.size <= 50 * 1024 * 1024) { "فایل بیش از حد بزرگ است" }
                         String(bytes, Charsets.UTF_8)

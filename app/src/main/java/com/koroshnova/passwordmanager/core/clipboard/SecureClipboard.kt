@@ -13,11 +13,16 @@ import android.os.PersistableBundle
  * کلیپ‌بورد امن:
  * - علامت‌گذاری محتوا به عنوان حساس (Android 13+ آن را در پیش‌نمایش نمایش نمی‌دهد)
  * - پاک‌سازی خودکار پس از مهلت تعیین‌شده
+ * - در اندروید ۱۰+ پاک‌سازی از پس‌زمینه ممکن نیست؛ در این حالت مهلت ذخیره شده
+ *   و هنگام بازگشت به پیش‌زمینه (onAppForeground) دوباره تلاش می‌شود.
  */
 class SecureClipboard(private val context: Context) {
 
     private val handler = Handler(Looper.getMainLooper())
     private var clearRunnable: Runnable? = null
+
+    @Volatile
+    private var pendingClearDeadline: Long = 0L
 
     fun copy(label: String, text: String, clearAfterSeconds: Int) {
         val clipboard =
@@ -36,24 +41,50 @@ class SecureClipboard(private val context: Context) {
         clipboard.setPrimaryClip(clip)
 
         clearRunnable?.let { handler.removeCallbacks(it) }
+        pendingClearDeadline = 0L
         if (clearAfterSeconds > 0) {
-            val runnable = Runnable { clearClipboard() }
+            val deadline = System.currentTimeMillis() + clearAfterSeconds * 1000L
+            pendingClearDeadline = deadline
+            val runnable = Runnable {
+                val success = clearClipboard()
+                if (!success) {
+                    // در پس‌زمینه موفق نبود — مهلت نگه داشته شود تا onAppForeground
+                    pendingClearDeadline = deadline
+                } else {
+                    pendingClearDeadline = 0L
+                }
+            }
             clearRunnable = runnable
             handler.postDelayed(runnable, clearAfterSeconds * 1000L)
         }
     }
 
-    private fun clearClipboard() {
-        try {
+    /**
+     * باید هنگام بازگشت اپ به پیش‌زمینه (onStart/onAppForeground) فراخوانی شود.
+     * اگر پاک‌سازی معوقی وجود داشته و مهلت آن گذشته باشد، کلیپ‌بورد پاک می‌شود.
+     */
+    fun onAppForeground() {
+        val deadline = pendingClearDeadline
+        if (deadline > 0 && System.currentTimeMillis() >= deadline) {
+            if (clearClipboard()) pendingClearDeadline = 0L
+        }
+    }
+
+    private fun clearClipboard(): Boolean {
+        return try {
             val clipboard =
                 context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+            if (!clipboard.hasPrimaryClip()) {
+                return true
+            }
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
                 clipboard.clearPrimaryClip()
             } else {
                 clipboard.setPrimaryClip(ClipData.newPlainText("", ""))
             }
+            true
         } catch (e: Exception) {
-            // برخی دستگاه‌ها اجازه‌ی پاک‌سازی در پس‌زمینه را نمی‌دهند — بی‌خطر است
+            false
         }
     }
 }
