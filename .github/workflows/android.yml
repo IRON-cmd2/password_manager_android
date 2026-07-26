@@ -3,14 +3,14 @@ name: Android CI & Release
 on:
   push:
     branches:
-      - arena/019f9a61-password-manager-android
+      - arena/019f9f00-password-manager-android
       - main
   workflow_dispatch:
     inputs:
       release_tag:
-        description: "Release tag (e.g. v1.0.0)"
+        description: "Release tag (e.g. v1.1)"
         required: true
-        default: "v1.0.0"
+        default: "v1.1"
 
 permissions:
   contents: write
@@ -33,14 +33,18 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
 
       - name: Generate signing keystore
+        id: keystore
         run: |
+          KEYSTORE_PATH="$RUNNER_TEMP/release.jks"
           keytool -genkeypair -v \
-            -keystore "$RUNNER_TEMP/release.jks" \
+            -keystore "$KEYSTORE_PATH" \
             -storepass "${{ github.run_id }}CIpass!" \
             -keypass "${{ github.run_id }}CIpass!" \
             -alias ramzban \
             -keyalg RSA -keysize 4096 -validity 10000 \
             -dname "CN=Ramzban, OU=KoroshNova, O=KoroshNova, L=NA, S=NA, C=IR"
+          # ذخیره‌ی کی‌استور به عنوان artifact برای آپدیت‌های آتی
+          echo "ks=$KEYSTORE_PATH" >> "$GITHUB_OUTPUT"
 
       - name: Run unit tests
         run: ./gradlew testDebugUnitTest --stacktrace
@@ -59,7 +63,7 @@ jobs:
       - name: Rename APK
         run: |
           mkdir -p out
-          cp app/build/outputs/apk/release/app-release.apk out/Ramzban-v1.0.0.apk
+          cp app/build/outputs/apk/release/app-release.apk out/Ramzban-v1.1.apk
           ls -la out/
 
       - name: Upload test & lint reports
@@ -76,18 +80,25 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: Ramzban-release-apk
-          path: out/Ramzban-v1.0.0.apk
+          path: out/Ramzban-v1.1.apk
+
+      - name: Upload keystore artifact (برای آپدیت‌های بعدی)
+        uses: actions/upload-artifact@v4
+        with:
+          name: ramzban-keystore
+          path: ${{ runner.temp }}/release.jks
+          if-no-files-found: ignore
 
       - name: Publish GitHub Release
         if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[release]')
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          TAG: ${{ github.event.inputs.release_tag || 'v1.0.0' }}
+          TAG: ${{ github.event.inputs.release_tag || 'v1.1' }}
         run: |
           if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            gh release upload "$TAG" out/Ramzban-v1.0.0.apk --clobber --repo "$GITHUB_REPOSITORY"
+            gh release upload "$TAG" out/Ramzban-v1.1.apk --clobber --repo "$GITHUB_REPOSITORY"
           else
-            gh release create "$TAG" out/Ramzban-v1.0.0.apk \
+            gh release create "$TAG" out/Ramzban-v1.1.apk \
               --repo "$GITHUB_REPOSITORY" \
               --target "$GITHUB_SHA" \
               --title "رمزبان $TAG — مدیر رمز عبور آفلاین" \

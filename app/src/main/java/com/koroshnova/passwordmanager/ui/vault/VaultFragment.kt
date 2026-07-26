@@ -51,10 +51,7 @@ class VaultFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
 
         adapter = PasswordAdapter(
-            onClick = { item ->
-                val args = Bundle().apply { putLong("passwordId", item.id) }
-                findNavController().navigate(R.id.action_vault_to_detail, args)
-            },
+            onClick = { /* باز/بسته کردن درون آداپتور انجام می‌شود */ },
             onCopy = { item ->
                 app.secureClipboard.copy(
                     getString(R.string.app_name), item.password,
@@ -66,14 +63,21 @@ class VaultFragment : Fragment() {
                     Snackbar.LENGTH_SHORT
                 ).show()
             },
-            onFavorite = { item -> viewModel.toggleFavorite(item.id) }
+            onFavorite = { item -> viewModel.toggleFavorite(item.id) },
+            onEdit = { item ->
+                val args = Bundle().apply { putLong("passwordId", item.id) }
+                findNavController().navigate(R.id.action_vault_to_edit, args)
+            },
+            onDetail = { item ->
+                val args = Bundle().apply { putLong("passwordId", item.id) }
+                findNavController().navigate(R.id.action_vault_to_detail, args)
+            }
         )
 
         setupLayoutManager()
         binding.recycler.adapter = adapter
-        if (!app.settings.animationsEnabled) {
-            binding.recycler.itemAnimator = null
-        }
+        // پویانمایی‌ها همواره فعال (گزینه از تنظیمات حذف شد)
+        binding.recycler.itemAnimator = binding.recycler.itemAnimator
 
         binding.fabAdd.setOnClickListener {
             val args = Bundle().apply { putLong("passwordId", -1L) }
@@ -87,6 +91,24 @@ class VaultFragment : Fragment() {
 
         binding.chipFavorites.setOnCheckedChangeListener { _, checked ->
             viewModel.setFavoritesOnly(checked)
+            if (checked) {
+                viewModel.setCategory(null)
+                binding.chipAll.isChecked = false
+                val group = binding.chipGroupCategories
+                for (i in 0 until group.childCount) {
+                    val child = group.getChildAt(i)
+                    if (child is Chip && child.id != binding.chipFavorites.id && child.id != binding.chipAll.id) {
+                        child.isChecked = false
+                    }
+                }
+            } else {
+                val group = binding.chipGroupCategories
+                val anyCat = (0 until group.childCount).any { idx ->
+                    val c = group.getChildAt(idx)
+                    c is Chip && c.id != binding.chipAll.id && c.id != binding.chipFavorites.id && c.isChecked
+                }
+                if (!anyCat) binding.chipAll.isChecked = true
+            }
         }
         binding.chipFavorites.isChecked = viewModel.isFavoritesOnly.value
 
@@ -130,7 +152,17 @@ class VaultFragment : Fragment() {
             if (child.id !in keep) group.removeViewAt(i)
         }
         binding.chipAll.setOnClickListener {
+            // پاک کردن همه‌ی فیلترها
             viewModel.setCategory(null)
+            viewModel.setFavoritesOnly(false)
+            binding.chipFavorites.isChecked = false
+            // برداشتن تیک بقیه چیپ‌ها (دسته‌بندی‌ها)
+            for (i in 0 until group.childCount) {
+                val child = group.getChildAt(i)
+                if (child is Chip && child.id != binding.chipAll.id && child.id != binding.chipFavorites.id) {
+                    child.isChecked = false
+                }
+            }
             binding.chipAll.isChecked = true
         }
         categories.forEach { cat ->
@@ -139,12 +171,32 @@ class VaultFragment : Fragment() {
                 isCheckable = true
                 isChecked = viewModel.currentCategory.value == cat.id
                 setOnClickListener {
+                    // انتخاب تک‌انتخابی دسته‌بندی‌ها
+                    for (i in 0 until group.childCount) {
+                        val child = group.getChildAt(i)
+                        if (child is Chip && child != this && child.id != binding.chipFavorites.id) {
+                            child.isChecked = false
+                        }
+                    }
                     viewModel.setCategory(if (isChecked) cat.id else null)
-                    if (!isChecked) binding.chipAll.isChecked = true
+                    if (isChecked) binding.chipAll.isChecked = false
+                    else {
+                        // اگر هیچ دسته‌بندی‌ای انتخاب نشده و علاقه‌مندی‌ها هم تیک نخورده، «همه» انتخاب شود
+                        val anyCat = (0 until group.childCount).any { idx ->
+                            val c = group.getChildAt(idx)
+                            c is Chip && c.id != binding.chipAll.id && c.id != binding.chipFavorites.id && c.isChecked
+                        }
+                        if (!anyCat && !binding.chipFavorites.isChecked) {
+                            binding.chipAll.isChecked = true
+                        }
+                    }
                 }
             }
             group.addView(chip)
         }
+        // تیک اولیه «همه»
+        val anyCat = viewModel.currentCategory.value != null
+        binding.chipAll.isChecked = !anyCat && !viewModel.isFavoritesOnly.value
     }
 
     private fun showSortMenu() {

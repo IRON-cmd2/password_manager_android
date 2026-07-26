@@ -8,10 +8,50 @@
 
     <color name="ic_launcher_background">#1C1B29</color>
 
+    <!-- رنگ‌های اصلی — تم روشن -->
     <color name="accent_purple">#6750A4</color>
     <color name="accent_blue">#0B57D0</color>
     <color name="accent_green">#146C2E</color>
     <color name="accent_red">#B3261E</color>
     <color name="accent_rose">#7D5260</color>
     <color name="accent_orange">#E8710A</color>
+
+    <color name="star_yellow">#FFC107</color>
+
+    <!-- Purple -->
+    <color name="purple_onPrimary">#FFFFFF</color>
+    <color name="purple_primaryContainer">#E4E0EF</color>
+    <color name="purple_onPrimaryContainer">#2E244A</color>
+    <color name="purple_secondaryContainer">#F3F1F8</color>
+    <color name="purple_onSecondaryContainer">#241C39</color>
+    <!-- Blue -->
+    <color name="blue_onPrimary">#FFFFFF</color>
+    <color name="blue_primaryContainer">#D3E1F7</color>
+    <color name="blue_onPrimaryContainer">#05275E</color>
+    <color name="blue_secondaryContainer">#EBF2FB</color>
+    <color name="blue_onSecondaryContainer">#041E49</color>
+    <!-- Green -->
+    <color name="green_onPrimary">#FFFFFF</color>
+    <color name="green_primaryContainer">#D5E5D9</color>
+    <color name="green_onPrimaryContainer">#093115</color>
+    <color name="green_secondaryContainer">#ECF3EE</color>
+    <color name="green_onSecondaryContainer">#072610</color>
+    <!-- Red -->
+    <color name="red_onPrimary">#FFFFFF</color>
+    <color name="red_primaryContainer">#F1D8D6</color>
+    <color name="red_onPrimaryContainer">#51110E</color>
+    <color name="red_secondaryContainer">#F9EEED</color>
+    <color name="red_onSecondaryContainer">#3F0D0A</color>
+    <!-- Rose -->
+    <color name="rose_onPrimary">#FFFFFF</color>
+    <color name="rose_primaryContainer">#E8E0E2</color>
+    <color name="rose_onPrimaryContainer">#38252B</color>
+    <color name="rose_secondaryContainer">#F5F1F2</color>
+    <color name="rose_onSecondaryContainer">#2C1D22</color>
+    <!-- Orange -->
+    <color name="orange_onPrimary">#FFFFFF</color>
+    <color name="orange_primaryContainer">#FBE5D3</color>
+    <color name="orange_onPrimaryContainer">#683304</color>
+    <color name="orange_secondaryContainer">#FDF4EB</color>
+    <color name="orange_onSecondaryContainer">#512804</color>
 </resources>
